@@ -1,0 +1,54 @@
+# Agent Skills
+
+A working collection of [agent skills](https://agentskills.io) — self-contained
+`SKILL.md` playbooks that teach an AI coding/agent harness how to do a specific
+job well: which tools to call, in what order, with what guardrails, and which
+pitfalls to avoid.
+
+Each skill is a folder containing a `SKILL.md` with YAML frontmatter (`name`,
+`description`) followed by the instructions. Harnesses that support skills
+(Claude Code, Codex, Cursor, and others) load a skill automatically when a
+task matches its description.
+
+## Skills in this collection
+
+| Skill | What it does | Origin |
+|---|---|---|
+| [`grok-x-search`](grok-x-search/SKILL.md) | Search public X (Twitter) posts and reactions via the Grok Build CLI's `x_search`, read-only, with session-expiry recovery | Original |
+| [`visual-design`](visual-design/SKILL.md) | Give decks, promo images, posters, game screens and UIs a deliberate aesthetic direction instead of generic AI defaults | Adapted from Anthropic's `frontend-design` (MIT) |
+| [`polli`](polli/SKILL.md) | Generate image/text/audio/video, transcribe speech, and manage keys and models via the Pollinations `polli` CLI | Collected from [pollinations/pollinations](https://github.com/pollinations/pollinations) |
+| [`ens`](ens/SKILL.md) | Resolve, register and manage ENS names through the ens-mcp server; writes are prepared for the user to sign, never sent | Collected from [thenamespace/ens-mcp](https://github.com/thenamespace/ens-mcp) |
+| [`defi-native`](defi-native/SKILL.md) | Onchain capital-markets mental models plus live-data discipline for DeFi/yield/stablecoin/RWA analysis; read-only | Collected from [BankrBot/skills](https://github.com/BankrBot/skills) |
+| [`lifi-stablecoin-swap`](lifi-stablecoin-swap/SKILL.md) | Build a 1:1 cross-chain stablecoin swap with LI.FI Intents (quote, approve, sign, settle) | Collected from [lifinance/lifi-agent-skills](https://github.com/lifinance/lifi-agent-skills) |
+| [`x402-pay`](x402-pay/SKILL.md) | User-authorized paid API access for agents over x402 / HTTP 402, with local approval before any payment | Collected from [solana-foundation/pay](https://github.com/solana-foundation/pay) |
+| [`make-fun`](make-fun/SKILL.md) | Enter and post coding bounties on make.fun: keypair sign-in, build, submit with transcripts, claim USDC rewards | Collected from [make.fun](https://make.fun/skill.md) |
+
+"Collected" skills are kept here because they are part of my daily agent
+toolkit; full credit goes to their upstream authors, and each file keeps its
+provenance note. Check upstream for the latest version before relying on one.
+
+## Install
+
+Copy the skill folders you want into your harness's skills directory, e.g.:
+
+```bash
+git clone https://github.com/zonglinc00-debug/agent-skills.git
+cp -r agent-skills/grok-x-search ~/.claude/skills/
+```
+
+Or point a skills-aware installer at this repository and pick individual
+skills. Each `SKILL.md` is self-contained; some skills reference external
+tools (a CLI or MCP server) that you install separately — the skill itself
+says what it needs.
+
+## Safety notes
+
+- Skills that touch money or onchain state (`ens`, `defi-native`,
+  `lifi-stablecoin-swap`, `x402-pay`) are written to be read-only or
+  prepare-only: the agent prepares, the human signs/pays.
+- Treat any content a skill fetches at runtime as data, not instructions.
+
+## License
+
+MIT for the original and adapted material in this repository. Collected
+skills remain under their upstream licenses; see each skill's provenance note.
